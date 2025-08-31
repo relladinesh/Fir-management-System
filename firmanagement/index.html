@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Police FIR Filing System</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(120deg, #a1c4fd, #c2e9fb 80%);
+      margin: 0;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 38px 20px 32px 20px;
+      border-radius: 18px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 32px rgba(40,90,180,0.11);
+      position: relative;
+      animation: fadeIn 0.8s;
+      width: 95vw;
+    }
+    .police-logo {
+      display: block;
+      margin: 0 auto 16px auto;
+      max-width: 90px;
+      height: auto;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px);}
+      100% {opacity: 1; transform: none;}
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      color: #3653f8;
+      font-size: 2.1rem;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .logout-btn {
+      background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+      color: #fff;
+      border: none;
+      padding: 9px 22px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(250,112,154,0.05);
+      transition: background 0.18s, box-shadow 0.18s;
+      margin-top: 10px;
+    }
+    .logout-btn:hover { background: linear-gradient(90deg, #ee0979 0%, #ff6a00 100%); color: #fff; }
+    #welcome {
+      color: #8a8fa5;
+      font-size: 1.08rem;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: 0.2px;
+    }
+    form {
+      background: #f5f8ff;
+      border-radius: 13px;
+      box-shadow: 0 1px 6px rgba(60,100,200,0.05);
+      padding: 18px 18px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 30px;
+      animation: fadeIn 1s;
+    }
+    .form-group {
+      position: relative;
+      margin-bottom: 9px;
+    }
+    .form-group label {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      color: #7a88a8;
+      background: transparent;
+      font-size: 1rem;
+      pointer-events: none;
+      transition: all 0.17s;
+      z-index: 2;
+      padding: 0 3px;
+    }
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group textarea:focus + label,
+    .form-group textarea:not(:placeholder-shown) + label {
+      top: -11px;
+      left: 7px;
+      background: #f5f8ff;
+      font-size: 0.91rem;
+      color: #3653f8;
+      padding: 0 5px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(54,83,248,0.03);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      border: 1.5px solid #b8cdfb;
+      border-radius: 6px;
+      padding: 13px 10px 13px 12px;
+      font-size: 1.04rem;
+      background: #fff;
+      outline: none;
+      transition: border 0.18s, box-shadow 0.18s;
+      margin-bottom: 0;
+      resize: none;
+      box-sizing: border-box;
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border: 1.5px solid #3653f8;
+      box-shadow: 0 2px 10px rgba(54,83,248,0.06);
+    }
+    .persons-header {
+      font-weight: 500;
+      color: #3653f8;
+      margin-bottom: 4px;
+      margin-top: 6px;
+      font-size: 1.07rem;
+    }
+    .persons-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+    .person-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .person-field {
+      flex: 1;
+      border: 1.5px solid #b8cdfb;
+      border-radius: 6px;
+      padding: 12px 10px 12px 12px;
+      font-size: 1.03rem;
+      background: #fff;
+      outline: none;
+      transition: border 0.18s, box-shadow 0.18s;
+      box-sizing: border-box;
+    }
+    .person-field:focus {
+      border: 1.5px solid #3653f8;
+      box-shadow: 0 2px 10px rgba(54,83,248,0.06);
+    }
+    .add-person-btn {
+      background: linear-gradient(90deg, #67e8f9 0%, #3653f8 100%);
+      padding: 0 13px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(54,83,248,0.07);
+      margin-left: 6px;
+      margin-top: 0;
+      transition: background 0.17s;
+      height: 36px;
+      line-height: 36px;
+      display: inline-block;
+      vertical-align: middle;
+      outline: none;
+    }
+    .add-person-btn:hover { background: linear-gradient(90deg, #2563eb 0%, #1dd1a1 100%); }
+    .remove-person-btn {
+      background: #fa709a;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 2px;
+      outline: none;
+      transition: background 0.18s;
+    }
+    .remove-person-btn:hover { background: #ee0979; }
+    .file-btn {
+      background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+      color: #fff;
+      border: none;
+      font-size: 1.08rem;
+      font-weight: bold;
+      border-radius: 8px;
+      padding: 12px 0;
+      margin-top: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(67,233,123,0.08);
+      transition: background 0.18s, box-shadow 0.18s;
+      letter-spacing: 0.5px;
+    }
+    .file-btn:hover { background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);}
+    #message {
+      margin: 0;
+      color: #10b981;
+      font-weight: 500;
+      font-size: 1.03rem;
+      text-align: center;
+      min-height: 22px;
+      transition: color 0.15s;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid #e0e6f5;
+      margin: 28px 0 20px 0;
+    }
+    h2 {
+      color: #3653f8;
+      margin-top: 5px;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.1px;
+    }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      background: #f2f6ff;
+      border-radius: 7px;
+      box-sizing: border-box;
+      margin: 0 auto;
+    }
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      margin-top: 14px;
+      background: #f2f6ff;
+      border-radius: 7px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    th, td {
+      padding: 9px 8px;
+      border: 1.2px solid #e3e8fa;
+      text-align: left;
+      font-size: 0.98rem;
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background 0.14s;
+      box-sizing: border-box;
+    }
+    th {
+      background: linear-gradient(90deg, #3653f8 0%, #67e8f9 100%);
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      font-size: 1.05rem;
+    }
+    tbody tr:nth-child(odd) { background: #f8fafc; }
+    tbody tr:hover { background: #e0e7ff; transition: background 0.14s;}
+    .criminals-list {
+      color: #ee0979;
+      font-weight: 500;
+      font-size: 0.97rem;
+      display: block;
+      line-height: 1.35;
+    }
+    .status {
+      border-radius: 14px;
+      padding: 2px 9px;
+      font-size: 0.98em;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .Pending { background: #fff8e1; color: #c98400; border: 1px solid #ffe082;}
+    .Accepted { background: #e0f7fa; color: #0097a7; border: 1px solid #80deea;}
+    .InProgress { background: #fffde7; color: #c6b600; border: 1px solid #fff59d;}
+    .Resolved { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7;}
+    .Rejected { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a;}
+    @media (max-width:900px) {
+      .container {
+        padding: 8px;
+        width: 100vw;
+        min-width: 0;
+      }
+      table, thead, tbody, th, td, tr {
+        font-size: 0.93rem;
+      }
+      .table-responsive {
+        padding: 0 2px;
+      }
+      h1 { font-size: 1.5rem;}
+      h2 { font-size: 1.09rem;}
+    }
+    @media (max-width:650px) {
+      .container {
+        padding: 0;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .table-responsive {
+        border-radius: 0;
+        padding: 0 1px;
+      }
+      th, td {
+        font-size: 0.88rem;
+        max-width: 90px;
+        padding: 6px 4px;
+      }
+    }
+    .person-row { animation: fadeIn 0.35s;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="police-logo.png" alt="Police Logo" class="police-logo">
+    <div class="header">
+      <h1>Police FIR Filing System</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    <p id="welcome"></p>
+    <form id="fir-form" autocomplete="off">
+      <div class="form-group">
+        <input type="text" id="case-name" placeholder=" " required>
+        <label for="case-name">Case Name</label>
+      </div>
+      <div class="form-group">
+        <input type="text" id="crime-type" placeholder=" " required>
+        <label for="crime-type">Crime Type</label>
+      </div>
+      <div class="form-group">
+        <input type="text" id="location" placeholder=" " required>
+        <label for="location">Location</label>
+      </div>
+      <div class="form-group">
+        <input type="tel" id="phone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" minlength="10" required oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        <label for="phone">Phone Number</label>
+      </div>
+      <div class="form-group">
+        <textarea id="description" placeholder=" " required rows="2" style="min-height: 42px;"></textarea>
+        <label for="description">Description</label>
+      </div>
+      <div class="persons-header">Criminal Name(s):</div>
+      <div class="persons-fields" id="persons-fields"></div>
+      <button type="button" class="add-person-btn" id="add-person-btn" title="Add Suspect">+</button>
+      <button type="submit" class="file-btn">File FIR</button>
+      <p id="message"></p>
+    </form>
+    <hr>
+    <h2>My FIR Records</h2>
+    <div class="table-responsive">
+      <table id="fir-table">
+        <thead>
+          <tr>
+            <th>Case Name</th>
+            <th>Crime Type</th>
+            <th>Location</th>
+            <th>Phone</th>
+            <th>Description</th>
+            <th>Criminal Name(s)</th>
+            <th>Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- FIR records will be injected here -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    function getLoggedInUser() {
+      return localStorage.getItem('loggedInUser');
+    }
+    function logout() {
+      localStorage.removeItem('loggedInUser');
+      window.location.href = "login.html";
+    }
+    function firKey() {
+      return "firs-" + getLoggedInUser();
+    }
+    function getFIRs() {
+      const firs = localStorage.getItem(firKey());
+      return firs ? JSON.parse(firs) : [];
+    }
+    function saveFIR(fir) {
+      const firs = getFIRs();
+      firs.unshift(fir); // latest first
+      localStorage.setItem(firKey(), JSON.stringify(firs));
+    }
+    window.addEventListener("storage", function(e) {
+      if (e.key && e.key.startsWith("firs-")) {
+        renderFIRs();
+      }
+    });
+    function renderFIRs() {
+      const firs = getFIRs();
+      const tbody = document.getElementById('fir-table').querySelector('tbody');
+      tbody.innerHTML = '';
+      if (firs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#888;">No FIRs filed yet.</td></tr>`;
+        return;
+      }
+      firs.forEach(fir => {
+        let status = fir.status || "Pending";
+        let statusClass = status.replace(/\s+/g, '');
+        tbody.innerHTML += `
+          <tr>
+            <td title="${fir.caseName}">${fir.caseName}</td>
+            <td title="${fir.crimeType}">${fir.crimeType}</td>
+            <td title="${fir.location}">${fir.location}</td>
+            <td title="${fir.phone || ''}">${fir.phone || ''}</td>
+            <td title="${fir.description}">${fir.description}</td>
+            <td>${fir.persons.map(p => `<span class="criminals-list">${p}</span>`).join('')}</td>
+            <td>${fir.date}</td>
+            <td><span class="status ${statusClass}">${status}</span></td>
+          </tr>
+        `;
+      });
+    }
+    function addPersonField(value = "") {
+      const personsFields = document.getElementById('persons-fields');
+      const div = document.createElement('div');
+      div.className = 'person-row';
+      const input = document.createElement('input');
+      input.type = "text";
+      input.placeholder = "Criminal Name";
+      input.required = true;
+      input.value = value;
+      input.className = "person-field";
+      div.appendChild(input);
+      if (personsFields.children.length > 0) {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = "button";
+        removeBtn.innerHTML = "&minus;";
+        removeBtn.title = "Remove";
+        removeBtn.className = "remove-person-btn";
+        removeBtn.onclick = function() {
+          div.remove();
+        };
+        div.appendChild(removeBtn);
+      }
+      personsFields.appendChild(div);
+    }
+    function getPersonNames() {
+      return Array.from(document.querySelectorAll('.person-field'))
+        .map(inp => inp.value.trim())
+        .filter(v => v);
+    }
+    window.onload = function() {
+      const user = getLoggedInUser();
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      document.getElementById('welcome').textContent = "Welcome, " + user + ".";
+      document.getElementById('persons-fields').innerHTML = '';
+      addPersonField();
+      renderFIRs();
+    };
+    document.getElementById('add-person-btn').onclick = function() {
+      addPersonField();
+    };
+    document.getElementById('fir-form').onsubmit = function(e) {
+      e.preventDefault();
+      const caseName = document.getElementById('case-name').value.trim();
+      const crimeType = document.getElementById('crime-type').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const persons = getPersonNames();
+      const date = new Date().toLocaleString();
+      const msg = document.getElementById('message');
+      if (!caseName || !crimeType || !location || !description || !phone || persons.length === 0) {
+        msg.textContent = 'Please fill all fields and at least one criminal name!';
+        msg.style.color = '#ef4444';
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        msg.textContent = 'Please enter a valid 10-digit phone number';
+        msg.style.color = '#ef4444';
+        return;
+      }
+      saveFIR({ caseName, crimeType, location, phone, description, persons, date, status: "Pending" });
+      msg.textContent = '';
+      document.getElementById('fir-form').reset();
+      document.getElementById('persons-fields').innerHTML = '';
+      addPersonField();
+      renderFIRs();
+      alert('Your case is added successfully! It will be viewed by our police. We will contact you shortly.');
+    };
+  </script>
+</body>
+</html>
